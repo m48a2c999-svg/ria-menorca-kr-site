@@ -6,8 +6,9 @@
 <title>리아 메노르카 코리아 | RIA Menorca Korea</title>
 <meta name="description" content="1947년부터 스페인 메노르카 공방에서 손으로 만든 RIA 웨지 아바르카. 2027년 6월 한국 입고 예정.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.riamenorca.kr/">
 <meta property="og:title" content="리아 메노르카 코리아 | 메노르카 웨지 아바르카">
-<meta property="og:description" content="메노르카 장인이 손으로 만든 RIA · 2027년 6월 한국 입고 예정">
+<meta property="og:description" content="메노르카 장인이 만든 RIA 웨지 아바르카 · 2027년 6월 한국 입고 예정">
 <meta property="og:image" content="img/v2.webp">
 <link rel="icon" href="img/logo-ria.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -215,13 +216,17 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
 .craft em{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--terra)}
 .craft>li>span{color:var(--mute);font-size:14px}
 @media(max-width:900px){.hand-hero{grid-template-columns:minmax(0,1fr)}.hand-hero>img{height:56vh}.craft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mute);line-height:1.5;flex-basis:100%}
+.consent input{margin-top:3px;flex:none;width:18px;height:18px;min-height:0;padding:0}
+.gosi summary{cursor:pointer;font-size:13px;color:var(--mute)}
+.gosi dl{font-size:12.5px;margin:8px 0 0}
 </style>
 </head>
 <body>
 <div class="top" role="note">
   <div class="wrap">
     <span><i>Avarca de Menorca</i> · <span data-i="top1"></span></span>
-    <details><summary data-i="chkT"></summary>
+    <details id="chkbox" hidden><summary data-i="chkT"></summary>
       <ul>
         <li data-i="chk1"></li><li data-i="chk2"></li><li data-i="chk3"></li><li data-i="chk4"></li><li data-i="chk5"></li><li data-i="chk6"></li>
       </ul>
@@ -389,7 +394,7 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
       <span class="kicker">Tallas</span><h2 data-i="szT"></h2>
       <p class="lead" data-i="szP"></p>
       <table><thead><tr><th>EU</th><th data-i="szK"></th><th data-i="szF"></th></tr></thead>
-        <tbody><tr><td>36</td><td>230</td><td>225~230mm</td></tr><tr><td>37</td><td>235</td><td>231~235mm</td></tr><tr><td>38</td><td>240~245</td><td>236~245mm</td></tr></tbody></table>
+        <tbody><tr><td>36</td><td>225</td><td>22.4cm</td></tr><tr><td>37</td><td>230</td><td>23.0cm</td></tr><tr><td>38</td><td>235~240</td><td>23.7cm</td></tr></tbody></table>
       <p class="note" data-i="szN"></p>
     </div>
     <div>
@@ -439,6 +444,7 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
       <form id="nf" novalidate>
         <input id="nf-contact" type="text" autocomplete="email" data-ip="ntIn">
         <select id="nf-item" aria-label="model"></select>
+        <label class="consent"><input type="checkbox" id="nf-ok"> <span data-i="ntConsent"></span></label>
         <button class="btn" type="submit" data-i="ntB"></button>
       </form>
       <p class="msg" id="nf-msg" aria-live="polite"></p>
@@ -453,6 +459,7 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
     <b data-i="ftB"></b>
     <span data-i="ftR"></span>
     <span data-i="ftA"></span>
+    <span data-i="ftShip"></span>
     <span data-i="ftC"></span>
   </div>
 </div></footer>
@@ -468,6 +475,7 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
         <p id="qv-desc" style="margin:0;color:var(--mute);font-size:15px"></p>
         <dl id="qv-dl"></dl>
         <div id="qv-flag"></div>
+        <details class="gosi"><summary data-i="gsT"></summary><dl id="qv-gosi"></dl></details>
         <div><div style="font-size:14px;color:var(--mute);margin-bottom:8px" data-i="qvSize"></div><div class="sizes" id="qv-sizes"></div></div>
         <button class="btn" type="button" id="qv-go" data-i="qvGo"></button>
         <p class="msg" id="qv-msg" aria-live="polite"></p>
@@ -481,71 +489,71 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
 /* ── 문구 사전 (한국어 / English / Español) ── */
 const T={
 ko:{top1:'1947년부터 메노르카에서 손으로 만든 아바르카 · 2027년 6월 한국 입고 예정',chkT:'검토용 · 공개 전 확인 6건',
-chk1:'판매가는 가안(도매가 기준) — 대표 확정 필요',chk2:'4·10번 색: 블랙 아님(그레이·샴페인 메탈)',chk3:'8번 사진은 보유 실물 샘플(38) — RIA 공식 사진 요청',chk4:'사이즈 mm 환산 RIA 사이즈 가이드로 재확인',chk5:'제3자 온라인몰 판매 서면 승인 대기',chk6:'입고 알림 저장·결제는 판매 시작 때 연결',
+chk1:'판매가는 가안(도매가 기준) — 대표 확정 필요',chk2:'4·10번 색: 블랙 아님(그레이·샴페인 메탈)',chk3:'8번 사진은 보유 실물 샘플(38) — RIA 공식 사진 요청',chk4:'사이즈: RIA 공식표로 수정 완료 — 245mm는 EU 39 필요(주문 사이즈 재검토)',chk5:'RIA 서면 승인 대기: 제3자 온라인몰 판매 · riamenorca.kr 도메인 사용',chk6:'결제는 봄바타와 같은 포트원 계정으로 입고(6월) 후 연결',
 nCol:'컬렉션',nHand:'수작업',nLook:'룩북',nBrand:'브랜드',nNotify:'입고 알림',
 kvT:'메노르카 장인이<br>손으로 만든 웨지',kvP:'1947년부터 스페인 메노르카 섬 공방에서 한 켤레씩 손으로 만들어 온 RIA. 코르크와 에스파르토 굽의 여성 웨지 아바르카를 2027년 여름 한국에 소개합니다.',kvB1:'컬렉션 보기',kvB2:'수작업 이야기',
-u1b:'100% 메노르카 수작업',u1s:'페레리에스 공방 생산',u2b:'Avarca de Menorca',u2s:'메노르카 전통 아바르카 인증',u3b:'230 · 235 · 240~245',u3s:'1차 여성 사이즈',u4b:'2027년 6월 입고 예정',u4s:'개별 RIA 박스 포장',
+u1b:'메노르카 장인 수작업',u1s:'페레리에스 공방에서 한 켤레씩',u2b:'Avarca de Menorca',u2s:'메노르카 전통 아바르카 인증',u3b:'225 · 230 · 235~240',u3s:'1차 여성 사이즈',u4b:'2027년 6월 입고 예정',u4s:'개별 RIA 박스 포장',
 sumT:'섬의 여름을 신다',sumP:'회칠한 흰 벽, 바다로 이어지는 데크, 햇볕에 데워진 돌계단. RIA의 웨지는 메노르카의 여름에서 태어났습니다.',
 mo1:'메노르카의 흰 벽과 에스파르토 웨지',mo2:'글리터 코르크 웨지',mo3:'글리터 웨지와 돌계단',mo4:'바다 앞 무르시아 웨지',
-colT:'1차 컬렉션 10종',count:'10가지 모델 · 사이즈 230 / 235 / 240~245',colNote:'상품 사진: RIA 공식 이미지(본사 주문확인서·공식몰). 8번은 보유 실물 샘플 사진입니다.',
+colT:'1차 컬렉션 10종',count:'10가지 모델 · 사이즈 225 / 230 / 235~240',colNote:'상품 사진: RIA 공식 이미지(본사 주문확인서·공식몰). 8번은 보유 실물 샘플 사진입니다.',
 fAll:'전체',fCork:'코르크 웨지',fJute:'에스파르토 하이웨지',fMurcia:'무르시아 웨지',
-hdT:'한 켤레를 완성하는 장인의 손',hdP:'RIA의 아바르카는 공장 라인이 아니라 메노르카 공방의 장인 손에서 만들어집니다. 가죽을 고르고 재단하고, 손으로 바느질하고, 굽을 붙여 마무리하기까지 — 1947년부터 이어온 방식 그대로입니다.',hdSeal:'메노르카 전통 아바르카에만 붙는 원산지 인증 마크',
-cr1:'패턴과 재단',cr1s:'장인이 가죽 위에 패턴을 그리고 한 장씩 재단합니다.',cr2:'바느질',cr2s:'갑피와 스트랩을 손으로 바느질해 이어 붙입니다.',cr3:'조립',cr3s:'코르크·에스파르토 굽과 밑창을 갑피에 맞춰 붙입니다.',cr4:'마무리와 검수',cr4s:'한 켤레씩 다듬고 확인한 뒤 RIA 박스에 담습니다.',
+hdT:'한 켤레를 완성하는 장인의 손',hdP:'RIA의 아바르카는 메노르카 페레리에스 공방에서 장인이 한 켤레씩 만듭니다. 가죽을 고르고 재단하고, 갑피를 꿰매 잇고, 굽을 붙여 마무리하기까지 — 1947년부터 이어온 방식 그대로입니다.',hdSeal:'메노르카 전통 아바르카에만 붙는 원산지 인증 마크',
+cr1:'패턴과 재단',cr1s:'장인이 가죽 위에 패턴을 그리고 한 장씩 재단합니다.',cr2:'봉제',cr2s:'갑피와 스트랩을 한 땀씩 꿰매 이어 붙입니다.',cr3:'조립',cr3s:'코르크·에스파르토 굽과 밑창을 갑피에 맞춰 붙입니다.',cr4:'마무리와 검수',cr4s:'한 켤레씩 다듬고 확인한 뒤 RIA 박스에 담습니다.',
 favT:'이번 시즌의 세 켤레',f1T:'글리터 피치 코르크 웨지',f1P:'로즈골드 스트랩과 피치 글리터. 낮은 코르크 굽이라 하루 종일 편한 RIA의 대표 클래식 웨지.',f2T:'알티바 글리터 네그로',f2P:'블랙 글리터와 블랙 에스파르토 굽의 올블랙 하이웨지. 어떤 옷에도 어울리는 가장 세련된 선택.',f3T:'리도 로사 스팽글',f3P:'로즈 핑크 스팽글이 햇빛에 반짝이는 코르크 웨지. 여름 원피스와 잘 어울립니다.',more:'자세히 보기',
 lbT:'여름의 메노르카',lb1:'돌계단 위 글리터 웨지',lb2:'글리터 코르크 웨지',lb3:'에스파르토 웨지와 하얀 원피스',lb4:'메탈릭 로즈 웨지',lb5:'펄 웨지',lb6:'바다 앞 무르시아 웨지',lb7:'화이트 웨지',lb8:'에스파르토 웨지와 긴 치마',lb9:'플라워 컷 웨지',lb10:'펄 코르크 웨지',lb11:'누드 톤 웨지',lb12:'메노르카의 바위와 골드',
 stT:'1947년, 메노르카의 작은 공방에서',stP:'메노르카의 아바르카는 13세기부터 이어진 섬의 전통 신발입니다. RIA는 1947년 어릴 때부터 구두를 만들어 온 장인 바르톨로메 트루욜이 함께 연 작은 공방에서 시작했습니다. 1998년부터 아들 카를로스 트루욜이 아버지의 장인 기술에 디자인을 더해, 지금도 메노르카 페레리에스에서 아바르카만 만듭니다.',fa1:'13세기, 메노르카 아바르카의 시작',fa2:'RIA 공방 창업',fa3:'2대째, 아바르카 전문 브랜드로',
 maT:'굽과 소재',maP:'메노르카 전통 아바르카의 모양은 그대로, 굽을 올려 키와 쿠션을 더했습니다.',ma1:'코르크 웨지',ma1s:'가벼운 코르크 굽이라 오래 걸어도 편합니다. 클래식 웨지(33200) 라인.',ma2:'에스파르토(주트) 하이웨지',ma2s:'풀을 엮어 손으로 감싼 에스파르토 굽. 실리·알티바 라인.',ma3:'무르시아 웨지',ma3s:'둥근 앞코와 낮은 에스파르토 플랫폼. 데일리로 신기 좋은 높이.',
-szT:'사이즈 가이드',szP:'유럽 사이즈 36·37·38 세 가지로 시작합니다. 평소 신는 국내 사이즈(mm)로 고르세요.',szK:'국내(mm)',szF:'추천 발 길이',szN:'1차 판매 기준표입니다. RIA 공식 사이즈 가이드로 최종 확인 후 업데이트합니다.',foot:'뒤꿈치 ~ 가장 긴 발가락 끝',szTip:'저녁 시간에 벽에 뒤꿈치를 붙이고 종이 위에서 재면 가장 정확합니다. 사이 사이즈라면 큰 쪽을 권합니다.',
+szT:'사이즈 가이드',szP:'유럽 사이즈 36·37·38 세 가지로 시작합니다. 아래는 RIA 공식 사이즈표의 발 길이 기준입니다.',szK:'국내(mm)',szF:'RIA 기준 발 길이',szN:'RIA 공식 사이즈표(riamenorca.com) 기준입니다. 평소 245mm 이상을 신으면 이번 1차 사이즈가 작을 수 있습니다.',foot:'뒤꿈치 ~ 가장 긴 발가락 끝',szTip:'저녁 시간에 벽에 뒤꿈치를 붙이고 종이 위에서 재면 가장 정확합니다. 사이 사이즈라면 큰 쪽을 권합니다.',
 gdT:'구매 안내',gdP:'스페인 공방에서 주문 생산 후 들여옵니다. 일정은 확정되는 대로 이 페이지와 입고 알림으로 안내드립니다.',
-g1t:'지금',g1b:'입고 알림 신청',g1s:'원하는 모델과 사이즈를 남겨 주세요.',g2t:'2027년 1월 말',g2b:'본사 주문 확정',g2s:'모델·사이즈별 소량 주문 생산.',g3t:'2027년 6월 초 예정',g3b:'입고 · 판매 시작',g3s:'알림 신청 고객께 먼저 연락드립니다.',g4t:'주문 후 1~3일',g4b:'국내 배송',g4s:'국내 재고에서 바로 발송합니다(CJ대한통운).',
-fqT:'자주 묻는 질문',q1:'정품인가요?',a1:'스페인 RIA 본사 도매 법인(Ria Menorca Collections)에서 직접 들여오는 상품만 판매합니다.',q2:'정말 손으로 만드나요?',a2:'네. 재단·바느질·조립·마무리를 메노르카 페레리에스 공방의 장인들이 직접 합니다. 그래서 같은 모델도 가죽 결과 색이 조금씩 다를 수 있습니다.',q3:'사이즈가 안 맞으면 교환되나요?',a3:'착용 흔적이 없는 상품은 받은 날부터 7일 안에 교환·반품을 신청할 수 있습니다. 같은 모델의 다른 사이즈 재고가 있으면 교환해 드립니다.',q4:'36·37·38 말고 다른 사이즈는요?',a4:'1차는 230~245mm 세 사이즈로 시작합니다. 알림 신청에 원하는 사이즈를 남겨 주시면 다음 주문에 반영합니다.',q5:'아이 신발도 있나요?',a5:'어린이 제품은 국내 안전 인증을 거친 뒤에 소개할 예정입니다. 1차는 성인 여성용만 판매합니다.',
+g1t:'지금',g1b:'입고 알림 신청',g1s:'원하는 모델과 사이즈를 남겨 주세요.',g2t:'2027년 1월 말',g2b:'본사 주문 확정',g2s:'모델·사이즈별 소량 주문 생산.',g3t:'2027년 6월 초 예정',g3b:'입고 · 판매 시작',g3s:'알림 신청 고객께 먼저 연락드립니다.',g4t:'주문 후 1~3일',g4b:'국내 배송',g4s:'국내 재고에서 바로 발송합니다(CJ대한통운). 대한민국 내 배송만 가능합니다.',
+fqT:'자주 묻는 질문',q1:'정품인가요?',a1:'스페인 RIA 본사 도매 법인(Ria Menorca Collections)에서 직접 들여오는 상품만 판매합니다.',q2:'정말 손으로 만드나요?',a2:'네. 재단·봉제·조립·마무리를 메노르카 페레리에스 공방의 장인들이 합니다. 그래서 같은 모델도 가죽 결과 색이 조금씩 다를 수 있습니다.',q3:'사이즈가 안 맞으면 교환되나요?',a3:'착용 흔적이 없는 상품은 받은 날부터 7일 안에 교환·반품을 신청할 수 있습니다. 같은 모델의 다른 사이즈 재고가 있으면 교환해 드립니다.',q4:'36·37·38 말고 다른 사이즈는요?',a4:'1차는 RIA 기준 발 길이 약 224~237mm(국내 225~240)에 맞는 세 사이즈로 시작합니다. 245mm 이상은 알림 신청에 남겨 주시면 다음 주문에 반영합니다.',q5:'아이 신발도 있나요?',a5:'어린이 제품은 국내 안전 인증을 거친 뒤에 소개할 예정입니다. 1차는 성인 여성용만 판매합니다.',
 ntT:'입고 알림 받기',ntP:'판매를 시작하면 가장 먼저 연락드립니다.',ntIn:'휴대폰 번호 또는 이메일',ntB:'알림 신청',ntSel:'관심 모델 (선택)',ntE1:'휴대폰 번호나 이메일을 입력해 주세요.',ntE2:'형식을 확인해 주세요. 예: 010-1234-5678',ntOk:'검토용 시안이라 아직 접수되지 않습니다. 판매 시작 때 신청 저장을 연결합니다.',ntPick:'{n} · {s} 사이즈를 골랐습니다. 연락처를 남겨 주세요.',
 ftB:'리아 메노르카 코리아 · 엘모컴퍼니',ftR:'대표 조승완 · 사업자등록번호 108-18-93619 · 통신판매업신고 제2026-서울동작-1363호',ftA:'서울특별시 동작구 상도로 410, 2층 (상도동, 엘모 디자인 타워)',ftC:'RIA, RIA Menorca 상표와 사진은 RIA Menorca의 것으로, 허가를 받아 사용합니다.',
-qvSize:'사이즈',qvGo:'이 모델 입고 알림 신청',qvPick:'사이즈를 먼저 골라 주세요.',pre:'판매 예정가',dRef:'모델 번호',dSole:'굽',dOrig:'원산지',dOrigV:'스페인 메노르카 · 수작업',dIn:'입고',dInV:'2027년 6월 초 예정',dBox:'포장',dBoxV:'개별 RIA 박스'},
+qvSize:'사이즈',qvGo:'이 모델 입고 알림 신청',qvPick:'사이즈를 먼저 골라 주세요.',pre:'판매 예정가',dRef:'모델 번호',dSole:'굽',dOrig:'원산지',dOrigV:'스페인(메노르카 페레리에스)',dIn:'입고',dInV:'2027년 6월 초 예정',dBox:'포장',dBoxV:'개별 RIA 박스',ntConsent:'[필수] 입고 알림 발송을 위해 연락처와 관심 모델을 수집하며, 알림 발송 후 또는 판매 시작 후 1년 안에 파기합니다. 동의하지 않으면 알림을 받을 수 없습니다.',ntE3:'개인정보 수집·이용에 동의해 주세요.',ftShip:'대한민국 내 배송 전용 · 고객센터 02-3482-2701 · did418@naver.com',dShip:'배송',dShipV:'대한민국 내 배송만(CJ대한통운)',gsT:'상품정보제공고시',gMat:'제품 주소재',gMatV:'갑피: 가죽(모델별 상세 참조) / 굽: {sole}',gColor:'색상',gSize:'치수',gSizeV:'EU 36·37·38 (발 길이 약 22.4·23.0·23.7cm) / 굽 높이: 입고 후 실측 표기',gMaker:'제조자 / 수입자',gMakerV:'RIA Menorca(스페인) / 엘모컴퍼니',gCountry:'제조국',gCountryV:'스페인',gCare:'취급 시 주의사항',gCareV:'물에 젖으면 그늘에서 말리고, 직사광선·열기 가까이 두지 마세요. 글리터·메탈 소재는 마찰에 주의해 주세요.',gQA:'품질보증기준',gQAV:'관련 법 및 소비자분쟁해결기준에 따름',gAS:'A/S 책임자와 전화번호',gASV:'엘모컴퍼니 02-3482-2701'},
 en:{top1:'Handmade abarcas from Menorca since 1947 · arriving in Korea June 2027',chkT:'Review draft · 6 items to confirm',
-chk1:'Prices are provisional — to be confirmed',chk2:'Items 4 & 10 are grey/champagne metallic, not black',chk3:'Item 8 photo is our own sample (size 38) — official photo requested',chk4:'Size conversion to be re-checked with RIA size guide',chk5:'Written approval for third-party marketplaces pending',chk6:'Restock alerts and payment will be connected at launch',
+chk1:'Prices are provisional — to be confirmed',chk2:'Items 4 & 10 are grey/champagne metallic, not black',chk3:'Item 8 photo is our own sample (size 38) — official photo requested',chk4:'Sizes updated to RIA’s official chart — 245mm needs EU 39 (review order sizes)',chk5:'Pending RIA written approval: marketplaces · riamenorca.kr domain',chk6:'Payment via the same PortOne account as Bombata, connected after arrival (June)',
 nCol:'Collection',nHand:'Handmade',nLook:'Lookbook',nBrand:'Our story',nNotify:'Notify me',
 kvT:'Wedges handmade<br>by Menorcan artisans',kvP:'Since 1947, RIA has crafted every pair by hand in a small workshop on the island of Menorca, Spain. This summer 2027 we bring RIA’s women’s cork and esparto wedge abarcas to Korea.',kvB1:'Shop the collection',kvB2:'How they are made',
-u1b:'100% handmade in Menorca',u1s:'Made in Ferreries',u2b:'Avarca de Menorca',u2s:'Certified traditional abarca',u3b:'EU 36 · 37 · 38',u3s:'First women’s sizes',u4b:'Arriving June 2027',u4s:'Each pair in its RIA box',
+u1b:'Handcrafted by Menorcan artisans',u1s:'Pair by pair in Ferreries',u2b:'Avarca de Menorca',u2s:'Certified traditional abarca',u3b:'EU 36 · 37 · 38',u3s:'First women’s sizes',u4b:'Arriving June 2027',u4s:'Each pair in its RIA box',
 sumT:'Wear the island summer',sumP:'Whitewashed walls, wooden piers over the sea, sun-warmed stone steps. RIA wedges were born in the Menorcan summer.',
 mo1:'Esparto wedges against white walls',mo2:'Glitter cork wedges',mo3:'Glitter wedges on stone steps',mo4:'Murcia wedges by the sea',
 colT:'First collection · 10 styles',count:'10 styles · EU 36 / 37 / 38',colNote:'Product photos: official RIA images (order confirmation and official stores). Item 8 shows our own sample.',
 fAll:'All',fCork:'Cork wedge',fJute:'Esparto high wedge',fMurcia:'Murcia wedge',
-hdT:'Crafted by hand, pair by pair',hdP:'RIA abarcas are not made on a factory line but by artisans in a Menorcan workshop. Choosing and cutting the leather, stitching by hand, attaching the sole and finishing — the same way since 1947.',hdSeal:'Origin seal given only to traditional abarcas from Menorca',
-cr1:'Pattern & cutting',cr1s:'The artisan draws the pattern on the leather and cuts each piece.',cr2:'Stitching',cr2s:'Uppers and straps are stitched together by hand.',cr3:'Assembly',cr3s:'Cork or esparto wedges and soles are fitted to the upper.',cr4:'Finishing & inspection',cr4s:'Every pair is finished, checked and packed in its RIA box.',
+hdT:'Crafted by hand, pair by pair',hdP:'RIA abarcas are made pair by pair by artisans in a workshop in Ferreries, Menorca. Choosing and cutting the leather, sewing the uppers, attaching the sole and finishing — the same way since 1947.',hdSeal:'Origin seal given only to traditional abarcas from Menorca',
+cr1:'Pattern & cutting',cr1s:'The artisan draws the pattern on the leather and cuts each piece.',cr2:'Sewing',cr2s:'Uppers and straps are sewn together stitch by stitch.',cr3:'Assembly',cr3s:'Cork or esparto wedges and soles are fitted to the upper.',cr4:'Finishing & inspection',cr4s:'Every pair is finished, checked and packed in its RIA box.',
 favT:'Three pairs of the season',f1T:'Glitter Peach cork wedge',f1P:'Rose-gold straps and peach glitter on a low cork wedge — RIA’s classic, comfortable all day.',f2T:'Altiva Glitter Negro',f2P:'Black glitter on a black esparto high wedge. An all-black pair that goes with everything.',f3T:'Lido Rosa sequins',f3P:'Rose-pink sequins that sparkle in the sun on a cork wedge. Made for summer dresses.',more:'View details',
 lbT:'Summer in Menorca',lb1:'Glitter wedges on stone steps',lb2:'Glitter cork wedges',lb3:'Esparto wedges and a white dress',lb4:'Metallic rose wedges',lb5:'Pearl wedges',lb6:'Murcia wedges by the sea',lb7:'White wedges',lb8:'Esparto wedges with a long skirt',lb9:'Flower-cut wedges',lb10:'Pearl cork wedges',lb11:'Nude wedges',lb12:'Gold on Menorcan rock',
 stT:'1947, a small workshop in Menorca',stP:'The abarca has been the island’s traditional footwear since the 13th century. RIA began in 1947 in a small workshop co-founded by Bartolomé Truyol, a shoemaker since childhood. Since 1998 his son Carlos Truyol has combined his father’s craft with design — and RIA still makes only abarcas, in Ferreries, Menorca.',fa1:'13th century, the first abarcas in Menorca',fa2:'RIA workshop founded',fa3:'Second generation, abarcas only',
 maT:'Wedges & materials',maP:'The shape of the traditional Menorcan abarca, raised on a wedge for height and comfort.',ma1:'Cork wedge',ma1s:'A light cork wedge, comfortable for long walks. Classic Wedge (33200) line.',ma2:'Esparto (jute) high wedge',ma2s:'Hand-wrapped braided esparto. Sili and Altiva lines.',ma3:'Murcia wedge',ma3s:'Rounded toe on a low esparto platform — an easy everyday height.',
-szT:'Size guide',szP:'We start with EU sizes 36, 37 and 38. Choose by your usual Korean size (mm).',szK:'Korea (mm)',szF:'Foot length',szN:'First-season reference chart. Will be updated after checking RIA’s official size guide.',foot:'Heel to the tip of the longest toe',szTip:'Measure in the evening with your heel against a wall. Between sizes, choose the larger one.',
+szT:'Size guide',szP:'We start with EU sizes 36, 37 and 38. Foot lengths below follow RIA’s official size chart.',szK:'Korea (mm)',szF:'Foot length (RIA)',szN:'Based on RIA’s official size chart (riamenorca.com). If you usually wear 245mm or larger, these first sizes may be small.',foot:'Heel to the tip of the longest toe',szTip:'Measure in the evening with your heel against a wall. Between sizes, choose the larger one.',
 gdT:'How to buy',gdP:'Made to order in the Spanish workshop and imported. Dates will be updated here and by restock alert.',
-g1t:'Now',g1b:'Join the restock alert',g1s:'Leave the style and size you want.',g2t:'End of January 2027',g2b:'Order confirmed with RIA',g2s:'Small production run per style and size.',g3t:'Early June 2027',g3b:'Arrival · sales open',g3s:'Alert subscribers hear first.',g4t:'1–3 days after order',g4b:'Delivery in Korea',g4s:'Shipped from local stock (CJ Logistics).',
-fqT:'FAQ',q1:'Are they genuine RIA?',a1:'We only sell pairs imported directly from RIA’s wholesale company, Ria Menorca Collections, in Spain.',q2:'Are they really handmade?',a2:'Yes. Cutting, stitching, assembly and finishing are done by artisans in Ferreries, Menorca — so leather grain and tone may vary slightly between pairs.',q3:'Can I exchange the size?',a3:'Unworn pairs can be exchanged or returned within 7 days of delivery, subject to stock of the other size.',q4:'Other sizes besides 36–38?',a4:'We start with three sizes. Leave your size in the alert and we will consider it for the next order.',q5:'Kids’ shoes?',a5:'Kids’ styles will follow after Korean safety certification. The first season is women’s only.',
+g1t:'Now',g1b:'Join the restock alert',g1s:'Leave the style and size you want.',g2t:'End of January 2027',g2b:'Order confirmed with RIA',g2s:'Small production run per style and size.',g3t:'Early June 2027',g3b:'Arrival · sales open',g3s:'Alert subscribers hear first.',g4t:'1–3 days after order',g4b:'Delivery in Korea',g4s:'Shipped from local stock (CJ Logistics). We ship within Korea only.',
+fqT:'FAQ',q1:'Are they genuine RIA?',a1:'We only sell pairs imported directly from RIA’s wholesale company, Ria Menorca Collections, in Spain.',q2:'Are they really handmade?',a2:'Yes. Cutting, sewing, assembly and finishing are done by artisans in Ferreries, Menorca — so leather grain and tone may vary slightly between pairs.',q3:'Can I exchange the size?',a3:'Unworn pairs can be exchanged or returned within 7 days of delivery, subject to stock of the other size.',q4:'Other sizes besides 36–38?',a4:'We start with three sizes for foot lengths of about 224–237mm. If you need 245mm or larger, leave it in the alert and we will consider it for the next order.',q5:'Kids’ shoes?',a5:'Kids’ styles will follow after Korean safety certification. The first season is women’s only.',
 ntT:'Get the restock alert',ntP:'We will tell you first when sales open.',ntIn:'Mobile number or email',ntB:'Notify me',ntSel:'Style (optional)',ntE1:'Please enter a mobile number or email.',ntE2:'Please check the format, e.g. name@example.com',ntOk:'This is a review draft, so requests are not saved yet.',ntPick:'You chose {n}, size {s}. Leave your contact.',
 ftB:'RIA Menorca Korea · ELMO Company',ftR:'CEO Seungwan Cho · Business reg. 108-18-93619 · Mail-order reg. 2026-Seoul Dongjak-1363',ftA:'2F, 410 Sangdo-ro, Dongjak-gu, Seoul, Korea',ftC:'RIA and RIA Menorca trademarks and images belong to RIA Menorca and are used with permission.',
-qvSize:'Size',qvGo:'Notify me for this style',qvPick:'Please choose a size first.',pre:'expected price',dRef:'Model',dSole:'Wedge',dOrig:'Origin',dOrigV:'Menorca, Spain · handmade',dIn:'Arrival',dInV:'Early June 2027',dBox:'Packaging',dBoxV:'Individual RIA box'},
+qvSize:'Size',qvGo:'Notify me for this style',qvPick:'Please choose a size first.',pre:'expected price',dRef:'Model',dSole:'Wedge',dOrig:'Origin',dOrigV:'Spain (Ferreries, Menorca)',dIn:'Arrival',dInV:'Early June 2027',dBox:'Packaging',dBoxV:'Individual RIA box',ntConsent:'[Required] We collect your contact and preferred model only to send the arrival alert, and delete them after sending or within one year of launch.',ntE3:'Please agree to the collection of your personal data.',ftShip:'Shipping within South Korea only · Customer service +82 2-3482-2701 · did418@naver.com',dShip:'Shipping',dShipV:'Within South Korea only',gsT:'Product information',gMat:'Main material',gMatV:'Upper: leather (see details) / Sole: {sole}',gColor:'Colour',gSize:'Size',gSizeV:'EU 36·37·38 (foot length approx. 22.4·23.0·23.7cm) / heel height measured on arrival',gMaker:'Maker / Importer',gMakerV:'RIA Menorca (Spain) / ELMO Company',gCountry:'Country of origin',gCountryV:'Spain',gCare:'Care',gCareV:'If wet, dry in the shade; keep away from direct sun and heat. Avoid rubbing glitter and metallic finishes.',gQA:'Quality guarantee',gQAV:'As set by Korean consumer law',gAS:'After-sales contact',gASV:'ELMO Company +82 2-3482-2701'},
 es:{top1:'Avarcas hechas a mano en Menorca desde 1947 · llegada a Corea en junio de 2027',chkT:'Borrador · 6 puntos por confirmar',
-chk1:'Precios provisionales — por confirmar',chk2:'Modelos 4 y 10 son metalizados gris/champán, no negros',chk3:'La foto del modelo 8 es nuestra muestra (talla 38) — foto oficial solicitada',chk4:'Equivalencia de tallas por verificar con la guía de RIA',chk5:'Pendiente autorización escrita para marketplaces',chk6:'Avisos y pago se conectarán en el lanzamiento',
+chk1:'Precios provisionales — por confirmar',chk2:'Modelos 4 y 10 son metalizados gris/champán, no negros',chk3:'La foto del modelo 8 es nuestra muestra (talla 38) — foto oficial solicitada',chk4:'Tallas corregidas según la tabla oficial de RIA — 245mm requiere la 39',chk5:'Pendiente autorización de RIA: marketplaces · dominio riamenorca.kr',chk6:'Pago con la misma cuenta PortOne que Bombata, tras la llegada (junio)',
 nCol:'Colección',nHand:'Hecho a mano',nLook:'Lookbook',nBrand:'Historia',nNotify:'Avísame',
 kvT:'Cuñas hechas a mano<br>por artesanos de Menorca',kvP:'Desde 1947, RIA elabora cada par a mano en un pequeño taller de la isla de Menorca. En verano de 2027 llevamos a Corea sus avarcas de cuña de corcho y esparto para mujer.',kvB1:'Ver colección',kvB2:'Cómo se hacen',
-u1b:'100% hecho a mano en Menorca',u1s:'Fabricado en Ferreries',u2b:'Avarca de Menorca',u2s:'Avarca tradicional certificada',u3b:'Tallas 36 · 37 · 38',u3s:'Primera temporada mujer',u4b:'Llegada en junio de 2027',u4s:'Cada par en su caja RIA',
+u1b:'Hecho por artesanos de Menorca',u1s:'Par a par en Ferreries',u2b:'Avarca de Menorca',u2s:'Avarca tradicional certificada',u3b:'Tallas 36 · 37 · 38',u3s:'Primera temporada mujer',u4b:'Llegada en junio de 2027',u4s:'Cada par en su caja RIA',
 sumT:'Calza el verano de la isla',sumP:'Paredes encaladas, pasarelas de madera sobre el mar, escalones de piedra templados por el sol. Las cuñas RIA nacen del verano menorquín.',
 mo1:'Cuñas de esparto y paredes blancas',mo2:'Cuñas de corcho con glitter',mo3:'Glitter en escalones de piedra',mo4:'Cuña Murcia junto al mar',
 colT:'Primera colección · 10 modelos',count:'10 modelos · tallas 36 / 37 / 38',colNote:'Fotos: imágenes oficiales de RIA (confirmación de pedido y tiendas oficiales). El modelo 8 muestra nuestra muestra.',
 fAll:'Todos',fCork:'Cuña de corcho',fJute:'Cuña alta de esparto',fMurcia:'Cuña Murcia',
-hdT:'Hechas a mano, par a par',hdP:'Las avarcas RIA no salen de una cadena de fábrica, sino de las manos de artesanos en un taller menorquín. Elegir y cortar la piel, coser a mano, montar la suela y rematar — igual que desde 1947.',hdSeal:'Sello de origen exclusivo de la avarca tradicional de Menorca',
-cr1:'Patronaje y corte',cr1s:'El artesano dibuja el patrón sobre la piel y corta cada pieza.',cr2:'Cosido',cr2s:'Pala y tiras se cosen a mano.',cr3:'Montaje',cr3s:'Se ajustan la cuña de corcho o esparto y la suela.',cr4:'Acabado y control',cr4s:'Cada par se remata, se revisa y se guarda en su caja RIA.',
+hdT:'Hechas a mano, par a par',hdP:'Las avarcas RIA las elaboran, par a par, artesanos de un taller de Ferreries (Menorca). Elegir y cortar la piel, coser la pala, montar la suela y rematar — igual que desde 1947.',hdSeal:'Sello de origen exclusivo de la avarca tradicional de Menorca',
+cr1:'Patronaje y corte',cr1s:'El artesano dibuja el patrón sobre la piel y corta cada pieza.',cr2:'Cosido',cr2s:'Pala y tiras se cosen puntada a puntada.',cr3:'Montaje',cr3s:'Se ajustan la cuña de corcho o esparto y la suela.',cr4:'Acabado y control',cr4s:'Cada par se remata, se revisa y se guarda en su caja RIA.',
 favT:'Tres pares de la temporada',f1T:'Cuña de corcho Glitter Peach',f1P:'Tiras oro rosa y glitter melocotón sobre cuña baja de corcho — el clásico de RIA, cómodo todo el día.',f2T:'Altiva Glitter Negro',f2P:'Glitter negro sobre cuña alta de esparto negro. Un par total black que combina con todo.',f3T:'Lido Rosa con lentejuelas',f3P:'Lentejuelas rosa que brillan al sol sobre cuña de corcho. Perfectas con vestidos de verano.',more:'Ver detalles',
 lbT:'Verano en Menorca',lb1:'Glitter en escalones de piedra',lb2:'Cuñas de corcho con glitter',lb3:'Cuñas de esparto y vestido blanco',lb4:'Cuñas metalizadas rosa',lb5:'Cuñas perla',lb6:'Cuña Murcia junto al mar',lb7:'Cuñas blancas',lb8:'Esparto con falda larga',lb9:'Cuñas troqueladas de flores',lb10:'Cuñas de corcho perla',lb11:'Cuñas en tono nude',lb12:'Oro sobre roca menorquina',
 stT:'1947, un pequeño taller en Menorca',stP:'La avarca es el calzado tradicional de la isla desde el siglo XIII. RIA nació en 1947 en un pequeño taller cofundado por Bartolomé Truyol, zapatero desde niño. Desde 1998 su hijo Carlos Truyol une el oficio de su padre con el diseño, y RIA sigue fabricando solo avarcas, en Ferreries, Menorca.',fa1:'Siglo XIII, primeras avarcas en Menorca',fa2:'Fundación del taller RIA',fa3:'Segunda generación, solo avarcas',
 maT:'Cuñas y materiales',maP:'La forma de la avarca tradicional menorquina, elevada sobre una cuña para ganar altura y comodidad.',ma1:'Cuña de corcho',ma1s:'Cuña ligera de corcho, cómoda para caminar. Línea Classic Wedge (33200).',ma2:'Cuña alta de esparto',ma2s:'Esparto trenzado y forrado a mano. Líneas Sili y Altiva.',ma3:'Cuña Murcia',ma3s:'Puntera redonda y plataforma baja de esparto, ideal para el día a día.',
-szT:'Guía de tallas',szP:'Empezamos con las tallas europeas 36, 37 y 38. Elige según tu talla coreana habitual (mm).',szK:'Corea (mm)',szF:'Largo del pie',szN:'Tabla de referencia de la primera temporada. Se actualizará con la guía oficial de RIA.',foot:'Del talón a la punta del dedo más largo',szTip:'Mide por la tarde con el talón contra la pared. Si dudas entre dos tallas, elige la mayor.',
+szT:'Guía de tallas',szP:'Empezamos con las tallas 36, 37 y 38. El largo del pie sigue la tabla oficial de RIA.',szK:'Corea (mm)',szF:'Largo del pie (RIA)',szN:'Según la tabla oficial de tallas de RIA (riamenorca.com). Si sueles usar 245mm o más, estas tallas pueden quedarte pequeñas.',foot:'Del talón a la punta del dedo más largo',szTip:'Mide por la tarde con el talón contra la pared. Si dudas entre dos tallas, elige la mayor.',
 gdT:'Cómo comprar',gdP:'Fabricadas por encargo en el taller y luego importadas. Las fechas se actualizarán aquí y por aviso.',
-g1t:'Ahora',g1b:'Apúntate al aviso',g1s:'Indica el modelo y la talla que quieres.',g2t:'Finales de enero de 2027',g2b:'Pedido confirmado con RIA',g2s:'Producción corta por modelo y talla.',g3t:'Principios de junio de 2027',g3b:'Llegada · inicio de ventas',g3s:'Avisamos primero a los suscritos.',g4t:'1–3 días tras el pedido',g4b:'Envío en Corea',g4s:'Desde stock local (CJ Logistics).',
-fqT:'Preguntas frecuentes',q1:'¿Son originales?',a1:'Solo vendemos pares importados directamente de Ria Menorca Collections, el mayorista de RIA en España.',q2:'¿De verdad hechas a mano?',a2:'Sí. Corte, cosido, montaje y acabado los hacen artesanos en Ferreries (Menorca); por eso la piel puede variar ligeramente entre pares.',q3:'¿Puedo cambiar la talla?',a3:'Los pares sin usar se pueden cambiar o devolver en 7 días desde la entrega, según stock.',q4:'¿Otras tallas además de 36–38?',a4:'Empezamos con tres tallas. Déjanos tu talla en el aviso y la tendremos en cuenta en el próximo pedido.',q5:'¿Calzado infantil?',a5:'Llegará tras la certificación de seguridad coreana. La primera temporada es solo de mujer.',
+g1t:'Ahora',g1b:'Apúntate al aviso',g1s:'Indica el modelo y la talla que quieres.',g2t:'Finales de enero de 2027',g2b:'Pedido confirmado con RIA',g2s:'Producción corta por modelo y talla.',g3t:'Principios de junio de 2027',g3b:'Llegada · inicio de ventas',g3s:'Avisamos primero a los suscritos.',g4t:'1–3 días tras el pedido',g4b:'Envío en Corea',g4s:'Desde stock local (CJ Logistics). Envíos solo dentro de Corea del Sur.',
+fqT:'Preguntas frecuentes',q1:'¿Son originales?',a1:'Solo vendemos pares importados directamente de Ria Menorca Collections, el mayorista de RIA en España.',q2:'¿De verdad hechas a mano?',a2:'Sí. Corte, cosido, montaje y acabado los hacen artesanos en Ferreries (Menorca); por eso la piel puede variar ligeramente entre pares.',q3:'¿Puedo cambiar la talla?',a3:'Los pares sin usar se pueden cambiar o devolver en 7 días desde la entrega, según stock.',q4:'¿Otras tallas además de 36–38?',a4:'Empezamos con tres tallas para pies de unos 224–237mm. Si necesitas 245mm o más, indícalo en el aviso y lo tendremos en cuenta.',q5:'¿Calzado infantil?',a5:'Llegará tras la certificación de seguridad coreana. La primera temporada es solo de mujer.',
 ntT:'Recibe el aviso de llegada',ntP:'Te avisamos primero cuando abran las ventas.',ntIn:'Móvil o correo electrónico',ntB:'Avísame',ntSel:'Modelo (opcional)',ntE1:'Introduce un móvil o correo.',ntE2:'Revisa el formato, p. ej. nombre@ejemplo.com',ntOk:'Es un borrador de revisión: todavía no se guardan las solicitudes.',ntPick:'Has elegido {n}, talla {s}. Déjanos tu contacto.',
 ftB:'RIA Menorca Korea · ELMO Company',ftR:'Director Seungwan Cho · NIF 108-18-93619 · Registro de venta a distancia 2026-Seoul Dongjak-1363',ftA:'2F, 410 Sangdo-ro, Dongjak-gu, Seúl, Corea',ftC:'Las marcas e imágenes RIA y RIA Menorca pertenecen a RIA Menorca y se usan con su autorización.',
-qvSize:'Talla',qvGo:'Avísame de este modelo',qvPick:'Elige primero una talla.',pre:'precio previsto',dRef:'Modelo',dSole:'Cuña',dOrig:'Origen',dOrigV:'Menorca, España · hecho a mano',dIn:'Llegada',dInV:'Principios de junio de 2027',dBox:'Embalaje',dBoxV:'Caja RIA individual'}};
+qvSize:'Talla',qvGo:'Avísame de este modelo',qvPick:'Elige primero una talla.',pre:'precio previsto',dRef:'Modelo',dSole:'Cuña',dOrig:'Origen',dOrigV:'España (Ferreries, Menorca)',dIn:'Llegada',dInV:'Principios de junio de 2027',dBox:'Embalaje',dBoxV:'Caja RIA individual',ntConsent:'[Obligatorio] Recogemos tu contacto y modelo solo para enviarte el aviso, y los borramos tras el envío o en un año desde el lanzamiento.',ntE3:'Acepta el tratamiento de tus datos personales.',ftShip:'Envíos solo dentro de Corea del Sur · Atención al cliente +82 2-3482-2701 · did418@naver.com',dShip:'Envío',dShipV:'Solo dentro de Corea del Sur',gsT:'Información del producto',gMat:'Material principal',gMatV:'Pala: piel (ver detalle) / Suela: {sole}',gColor:'Color',gSize:'Talla',gSizeV:'36·37·38 (largo del pie aprox. 22,4·23,0·23,7cm) / altura de cuña: se medirá a la llegada',gMaker:'Fabricante / Importador',gMakerV:'RIA Menorca (España) / ELMO Company',gCountry:'País de fabricación',gCountryV:'España',gCare:'Cuidados',gCareV:'Si se mojan, secar a la sombra; evitar sol directo y calor. Evitar el roce en acabados glitter y metalizados.',gQA:'Garantía',gQAV:'Según la normativa coreana de consumo',gAS:'Contacto posventa',gASV:'ELMO Company +82 2-3482-2701'}};
 
 /* ── 상품: RIA Order 73350 수정본(2026-12-11) 10종, 사이즈 36·37·38 각 3켤레 ──
    price = 판매 예정가(가안, 대표 확정 전) */
@@ -562,7 +570,7 @@ const P=[
  {id:'p10',ref:'37500',sole:'jute',price:169000,imgs:['p10n'],n:{ko:'메탈그레인 오닉스 실리 하이웨지',en:'Metalgrain Onix Sili High Wedge',es:'Cuña alta Sili Metalgrain Onix'},es:'Sili · Metalgrain Onix',d:{ko:'샴페인·그레이 메탈 가죽, 천연 에스파르토 실리 하이웨지.',en:'Champagne-grey metallic leather on a natural esparto Sili wedge.',es:'Piel metalizada champán-gris sobre cuña Sili de esparto natural.'}}
 ];
 const SOLE={cork:'fCork',jute:'fJute',murcia:'fMurcia'};
-const SIZES=[{eu:36,mm:'230'},{eu:37,mm:'235'},{eu:38,mm:'240~245'}];
+const SIZES=[{eu:36,mm:'225'},{eu:37,mm:'230'},{eu:38,mm:'235~240'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const src=k=>`img/${k}.webp`;
@@ -626,7 +634,9 @@ function open(id){
   $('qv-name').textContent=`${P.indexOf(cur)+1}. ${cur.n[lang]}`;$('qv-es').textContent=cur.es;
   $('qv-price').textContent=`${won(cur.price)} (${t('pre')})`;
   $('qv-desc').textContent=cur.d[lang];
-  $('qv-dl').innerHTML=[[t('dRef'),'RIA '+cur.ref],[t('dSole'),t(SOLE[cur.sole])],[t('dOrig'),t('dOrigV')],[t('dIn'),t('dInV')],[t('dBox'),t('dBoxV')]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  $('qv-dl').innerHTML=[[t('dRef'),'RIA '+cur.ref],[t('dSole'),t(SOLE[cur.sole])],[t('dOrig'),t('dOrigV')],[t('dIn'),t('dInV')],[t('dBox'),t('dBoxV')],[t('dShip'),t('dShipV')]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const col=cur.es.split('·').slice(1).join('·').trim()||cur.es;
+  $('qv-gosi').innerHTML=[[t('gMat'),t('gMatV').replace('{sole}',t(SOLE[cur.sole]))],[t('gColor'),col],[t('gSize'),t('gSizeV')],[t('gMaker'),t('gMakerV')],[t('gCountry'),t('gCountryV')],[t('gCare'),t('gCareV')],[t('gQA'),t('gQAV')],[t('gAS'),t('gASV')]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   $('qv-flag').innerHTML=cur.flag?`<p class="flag">${esc(cur.flag[lang])}</p>`:'';
   $('qv-sizes').innerHTML=SIZES.map(s=>`<button type="button" data-eu="${s.eu}" aria-pressed="${String(s.eu)===size}">${s.eu}<small>${s.mm}mm</small></button>`).join('');
   $('qv-msg').textContent='';
@@ -652,12 +662,13 @@ $('nf').addEventListener('submit',e=>{
   e.preventDefault();
   const v=$('nf-contact').value.trim();
   const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^\+?[\d\s-]{9,15}$/.test(v);
-  $('nf-msg').textContent=!v?t('ntE1'):!ok?t('ntE2'):t('ntOk');
+  $('nf-msg').textContent=!v?t('ntE1'):!ok?t('ntE2'):!$('nf-ok').checked?t('ntE3'):t('ntOk');
 });
 function route(){const h=location.hash.slice(1);if(/^p\d+$/.test(h))open(h)}
 window.addEventListener('hashchange',route);
 try{const s=localStorage.getItem('ria-lang');if(T[s])lang=s}catch(_){}
 const qs=new URLSearchParams(location.search).get('lang');if(T[qs])lang=qs;
+if(/github\.io$/.test(location.hostname)||new URLSearchParams(location.search).has('review'))$('chkbox').hidden=false;
 applyText();route();
 }
 </script>
