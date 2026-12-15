@@ -620,12 +620,11 @@ const strip=$('strip');
 const step=d=>{const f=strip.querySelector('figure');strip.scrollBy({left:d*((f?f.offsetWidth:300)+16),behavior:reduce?'auto':'smooth'})};
 $('lb-prev').addEventListener('click',()=>step(-1));$('lb-next').addEventListener('click',()=>step(1));
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-/* 룩북 자동 넘김: 3.5초마다 한 장, 끝나면 처음으로. 마우스·터치·키보드 포커스 중엔 멈춤, 화면에 보일 때만, '동작 줄이기' 설정이면 끔 */
+/* 룩북 자동 넘김: 2.2초마다 한 장, 끝나면 처음으로. 마우스를 올려도 계속 움직임, 손가락 터치·키보드 포커스 중엔 잠깐 멈춤, 화면에 보일 때만, '동작 줄이기' 설정이면 끔 */
 (()=>{if(reduce)return;let t=null,held=false,seen=false;
 const next=()=>{if(held||!seen||document.hidden)return;const end=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-8;end?strip.scrollTo({left:0,behavior:'smooth'}):step(1)};
-const go=()=>{clearInterval(t);t=setInterval(next,3500)};
+const go=()=>{clearInterval(t);t=setInterval(next,2200)};
 const hold=()=>{held=true};const free=()=>{held=false;go()};
-strip.addEventListener('mouseenter',hold);strip.addEventListener('mouseleave',free);
 strip.addEventListener('focusin',hold);strip.addEventListener('focusout',free);
 strip.addEventListener('touchstart',hold,{passive:true});strip.addEventListener('touchend',()=>setTimeout(free,4000),{passive:true});
 ['lb-prev','lb-next'].forEach(id=>$(id).addEventListener('click',go));
