@@ -323,7 +323,7 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
       <div><span class="kicker">Classic Wedge · Glitter Peach</span><h3 data-i="f1T"></h3><p data-i="f1P"></p><div class="price" id="f1p"></div><button type="button" class="btn line" data-open="p01" data-i="more"></button></div>
     </div>
     <div class="feature">
-      <div class="fimg"><img class="contain" src="img/p07n.webp" alt="" loading="lazy"><div class="inset"><img src="img/v5.webp" alt="" loading="lazy" style="object-fit:cover;mix-blend-mode:normal"></div></div>
+      <div class="fimg"><img class="contain" src="img/p07n.webp?v=2" alt="" loading="lazy"><div class="inset"><img src="img/v5.webp" alt="" loading="lazy" style="object-fit:cover;mix-blend-mode:normal"></div></div>
       <div><span class="kicker">Altiva · Glitter Negro</span><h3 data-i="f2T"></h3><p data-i="f2P"></p><div class="price" id="f2p"></div><button type="button" class="btn line" data-open="p07" data-i="more"></button></div>
     </div>
     <div class="feature">
@@ -382,7 +382,7 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
     <div class="mats">
       <div><div class="ph"><img src="img/p01b.webp" alt="" loading="lazy"></div><h3 data-i="ma1"></h3><p data-i="ma1s"></p></div>
       <div><div class="ph"><img src="img/p02b.webp" alt="" loading="lazy"></div><h3 data-i="ma2"></h3><p data-i="ma2s"></p></div>
-      <div><div class="ph"><img src="img/p09n.webp" alt="" loading="lazy"></div><h3 data-i="ma3"></h3><p data-i="ma3s"></p></div>
+      <div><div class="ph"><img src="img/p09n.webp?v=2" alt="" loading="lazy"></div><h3 data-i="ma3"></h3><p data-i="ma3s"></p></div>
     </div>
   </div>
 </section>
@@ -572,7 +572,7 @@ const SOLE={cork:'fCork',jute:'fJute',murcia:'fMurcia'};
 const SIZES=[{eu:36,mm:'225'},{eu:37,mm:'230'},{eu:38,mm:'235~240'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const src=k=>`img/${k}.webp`;
+const src=k=>`img/${k}.webp?v=2`;
 let lang='ko',sole='all',cur=null,size=null;
 const t=k=>(T[lang]&&T[lang][k])??T.ko[k]??'';
 const won=n=>lang==='ko'?n.toLocaleString('ko-KR')+'원':'₩'+n.toLocaleString('en-US');
