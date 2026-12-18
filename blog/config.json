@@ -1,0 +1,32 @@
+{
+ "base_url": "https://www.riamenorca.kr",
+ "site_name": "RIA Menorca Korea",
+ "publisher": "엘모컴퍼니 (리아 메노르카 코리아)",
+ "lang": "ko",
+ "blog_title": "리아 메노르카 저널",
+ "blog_nav": "저널",
+ "blog_intro": "1947년부터 메노르카 공방에서 손으로 만든 아바르카 — 사이즈, 소재, 스타일링, 메노르카 이야기.",
+ "default_image": "/img/l3.webp",
+ "nav": [
+  [
+   "컬렉션",
+   "/#"
+  ],
+  [
+   "입고 알림",
+   "/#notify"
+  ]
+ ],
+ "theme": {
+  "bg": "#ffffff",
+  "ink": "#2a2522",
+  "mute": "#7b726b",
+  "line": "#e8e0d5",
+  "accent": "#9b3426",
+  "font": "'Noto Sans KR','Montserrat',sans-serif",
+  "display": "'Cormorant Garamond','Noto Sans KR',serif"
+ },
+ "head_extra": "<link rel=\"icon\" href=\"/img/logo-ria.svg\" type=\"image/svg+xml\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Montserrat:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap\" rel=\"stylesheet\">",
+ "cta_html": "<strong>RIA 아바르카 · 2027년 4월 한국 입고 예정</strong><br>입고 소식을 가장 먼저 받아 보세요.<br><a class=\"btn\" href=\"/#notify\">입고 알림 신청</a>",
+ "footer": "엘모컴퍼니 · RIA Menorca Korea"
+}
