@@ -329,15 +329,15 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
   <div class="wrap">
     <div class="center"><span class="kicker">Favoritos</span><h2 data-i="favT"></h2></div>
     <div class="feature">
-      <div class="fimg"><img class="contain" src="img/r09.webp" alt="" loading="lazy"><div class="inset"><img src="img/v5.webp" alt="" loading="lazy" style="object-fit:cover;mix-blend-mode:normal"></div></div>
+      <div class="fimg"><img class="contain" src="img/st/p09-2m.webp" alt="" loading="lazy" style="padding:5% 34% 12% 3%"><div class="inset"><img src="img/v5.webp" alt="" loading="lazy" style="object-fit:cover;mix-blend-mode:normal"></div></div>
       <div><span class="kicker">High Wedge · Sili 37500</span><h3 data-i="f1T"></h3><p data-i="f1P"></p><div class="price" id="f1p"></div><button type="button" class="btn line" data-open="p09" data-i="more"></button></div>
     </div>
     <div class="feature">
-      <div class="fimg"><img src="img/l2.webp" alt="" loading="lazy"><div class="inset"><img src="img/p06c.webp" alt="" loading="lazy"></div></div>
+      <div class="fimg"><img src="img/l2.webp" alt="" loading="lazy"><div class="inset"><img src="img/st/p06-1m.webp" alt="" loading="lazy"></div></div>
       <div><span class="kicker">Low Cork Wedge · 33200</span><h3 data-i="f2T"></h3><p data-i="f2P"></p><div class="price" id="f2p"></div><button type="button" class="btn line" data-open="p06" data-i="more"></button></div>
     </div>
     <div class="feature">
-      <div class="fimg"><img class="contain" src="img/r03.webp" alt="" loading="lazy"><div class="inset"><img src="img/r02.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div></div>
+      <div class="fimg"><img class="contain" src="img/st/p03-2m.webp" alt="" loading="lazy" style="padding:5% 34% 12% 3%"><div class="inset"><img src="img/st/p02-2m.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div></div>
       <div><span class="kicker">Classic Flat · 20002-S2 · 21224-S2</span><h3 data-i="f3T"></h3><p data-i="f3P"></p><div class="price" id="f3p"></div><button type="button" class="btn line" data-open="p03" data-i="more"></button></div>
     </div>
   </div>
@@ -390,9 +390,9 @@ dialog::backdrop{background:rgba(60,45,35,.45)}
   <div class="wrap">
     <div class="center"><span class="kicker">Materiales</span><h2 data-i="maT"></h2><p class="lead" data-i="maP"></p></div>
     <div class="mats">
-      <div><div class="ph"><img src="img/r01.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div><h3 data-i="ma1"></h3><p data-i="ma1s"></p></div>
-      <div><div class="ph"><img src="img/p06b.webp" alt="" loading="lazy"></div><h3 data-i="ma2"></h3><p data-i="ma2s"></p></div>
-      <div><div class="ph"><img src="img/p03n.webp?v=3" alt="" loading="lazy"></div><h3 data-i="ma3"></h3><p data-i="ma3s"></p></div>
+      <div><div class="ph"><img src="img/st/p01-3m.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div><h3 data-i="ma1"></h3><p data-i="ma1s"></p></div>
+      <div><div class="ph"><img src="img/st/p04-3m.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div><h3 data-i="ma2"></h3><p data-i="ma2s"></p></div>
+      <div><div class="ph"><img src="img/st/p09-3m.webp" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div><h3 data-i="ma3"></h3><p data-i="ma3s"></p></div>
     </div>
   </div>
 </section>
@@ -567,17 +567,17 @@ qvSize:'Talla',qvGo:'Avísame de este modelo',qvPick:'Elige primero una talla.',
 
 /* ── 상품: SS27 1차 발주 최종 확정 9종 (RIA Order 73350 수정본 2026-12-15 · 81켤레 · 도매 €3,050.55) ──
    100% 카탈로그 기성 모델. 사이즈 36·37·38 각 3켤레. price = 판매 예정가(가안)
-   사진: r01~r09 = RIA 12/15 주문 사진(실제 컬러, 「Modified order 15-12-2026_Pictures.pdf」). 8번 샴페인은 RIA 사진 미수령 → p03n */
+   사진: img/st/pNN-1(정면)·-2(대표 3/4)·-3(측면) = RIA 공식 스튜디오 컷(2026-12-18 아이다, Drive 07_2027_스튜디오_사진_20261218). 카드·썸네일은 -m(800px), 상세는 1600px. 7·8번(34051)은 생산 후 촬영 예정 → s07/s08 임시 */
 const P=[
- {id:'p01',ref:'20002-S2',sole:'flat',price:129000,imgs:['r01'],n:{ko:'메탈그레인 카라라 플랫',en:'Metalgrain Carrara Flat',es:'Avarca plana Metalgrain Carrara'},es:'Classic 20002-S2 · Metalgrain Carrara Champany',d:{ko:'은은한 연골드 메탈그레인 가죽의 클래식 아바르카. 납작한 고무 밑창(S2)이라 가볍고 편합니다.',en:'The classic abarca in soft light-gold metalgrain leather, on a flat rubber sole (S2) — light and easy.',es:'La avarca clásica en piel metalgrain oro claro, con suela plana de goma (S2): ligera y cómoda.'}},
- {id:'p02',ref:'21224-S2',sole:'flat',price:129000,imgs:['r02'],n:{ko:'피치 글리터 플랫',en:'Peach Glitter Flat',es:'Avarca plana Glitter Peach'},es:'21224-S2 · Glitter SL15 C/9 Peach · Metalgrain Magnesio',d:{ko:'햇빛에 반짝이는 피치 글리터 앞코의 플랫 아바르카. 스트랩은 메탈그레인 마그네시오.',en:'A flat abarca with a peach glitter toe that sparkles in the sun. Strap in Metalgrain Magnesio.',es:'Avarca plana con pala de glitter melocotón que brilla al sol. Tira en Metalgrain Magnesio.'}},
- {id:'p03',ref:'20002-S2',sole:'flat',price:129000,imgs:['r03'],n:{ko:'머스타드 스웨이드 플랫',en:'Mustard Suede Flat',es:'Avarca plana Ante Mostaza'},es:'Classic 20002-S2 · Ante Mostaza',d:{ko:'선명한 머스타드 스웨이드의 클래식 플랫 아바르카. 데님·린넨 어디에나 포인트가 됩니다.',en:'The classic flat abarca in bright mustard suede — an easy accent with denim or linen.',es:'La avarca plana clásica en ante mostaza: el toque de color perfecto con vaqueros o lino.'}},
- {id:'p04',ref:'33200-27803',sole:'cork',price:189000,imgs:['r04','p04c','p04b'],n:{ko:'우븐 오닉스 코르크 웨지',en:'Woven Onix Cork Wedge',es:'Cuña de corcho Woven Onix'},es:'Woven (Tonda) Onix · Metalgrain Onix',d:{ko:'손으로 엮은 그레이·토프 메탈 우븐 가죽, 낮은 코르크 굽. 블랙이 아닌 은은한 메탈 톤입니다.',en:'Hand-woven grey-taupe metallic leather on a low cork wedge — a soft metallic tone, not black.',es:'Piel trenzada metalizada gris topo sobre cuña baja de corcho — tono metálico suave, no negro.'}},
- {id:'p05',ref:'33200-27803',sole:'cork',price:189000,imgs:['r05','p05b','p05c'],n:{ko:'우븐 카라라 코르크 웨지',en:'Woven Carrara Cork Wedge',es:'Cuña de corcho Woven Carrara'},es:'Woven (Tonda) Carrara · Metalgrain Carrara Champany',d:{ko:'연한 골드빛 카라라 우븐 가죽과 샴페인 스트랩, 낮은 코르크 굽.',en:'Light-gold Carrara woven leather with a champagne strap on a low cork wedge.',es:'Piel trenzada Carrara oro claro con tira champán sobre cuña baja de corcho.'}},
- {id:'p06',ref:'33200-27062',sole:'cork',price:169000,imgs:['r06','p06b','p06c'],n:{ko:'리도 로사 코르크 웨지',en:'Lido Rosa Cork Wedge',es:'Cuña de corcho Lido Rosa'},es:'Classic Wedge · Lido Rosa · Metalgrain Pearl',d:{ko:'로즈 핑크 스팽글 앞코와 펄 메탈그레인 스트랩, 낮은 코르크 굽.',en:'Rose-pink sequin toe with a pearl metalgrain strap on a low cork wedge.',es:'Pala de lentejuelas rosa con tira metalgrain perla sobre cuña baja de corcho.'}},
+ {id:'p01',ref:'20002-S2',sole:'flat',price:129000,imgs:['st/p01-2','st/p01-1','st/p01-3'],n:{ko:'메탈그레인 카라라 플랫',en:'Metalgrain Carrara Flat',es:'Avarca plana Metalgrain Carrara'},es:'Classic 20002-S2 · Metalgrain Carrara Champany',d:{ko:'은은한 연골드 메탈그레인 가죽의 클래식 아바르카. 납작한 고무 밑창(S2)이라 가볍고 편합니다.',en:'The classic abarca in soft light-gold metalgrain leather, on a flat rubber sole (S2) — light and easy.',es:'La avarca clásica en piel metalgrain oro claro, con suela plana de goma (S2): ligera y cómoda.'}},
+ {id:'p02',ref:'21224-S2',sole:'flat',price:129000,imgs:['st/p02-2','st/p02-1','st/p02-3'],n:{ko:'피치 글리터 플랫',en:'Peach Glitter Flat',es:'Avarca plana Glitter Peach'},es:'21224-S2 · Glitter SL15 C/9 Peach · Metalgrain Magnesio',d:{ko:'햇빛에 반짝이는 피치 글리터 앞코의 플랫 아바르카. 스트랩은 메탈그레인 마그네시오.',en:'A flat abarca with a peach glitter toe that sparkles in the sun. Strap in Metalgrain Magnesio.',es:'Avarca plana con pala de glitter melocotón que brilla al sol. Tira en Metalgrain Magnesio.'}},
+ {id:'p03',ref:'20002-S2',sole:'flat',price:129000,imgs:['st/p03-2','st/p03-1','st/p03-3'],n:{ko:'머스타드 스웨이드 플랫',en:'Mustard Suede Flat',es:'Avarca plana Ante Mostaza'},es:'Classic 20002-S2 · Ante Mostaza',d:{ko:'선명한 머스타드 스웨이드의 클래식 플랫 아바르카. 데님·린넨 어디에나 포인트가 됩니다.',en:'The classic flat abarca in bright mustard suede — an easy accent with denim or linen.',es:'La avarca plana clásica en ante mostaza: el toque de color perfecto con vaqueros o lino.'}},
+ {id:'p04',ref:'33200-27803',sole:'cork',price:189000,imgs:['st/p04-2','st/p04-1','st/p04-3'],n:{ko:'우븐 오닉스 코르크 웨지',en:'Woven Onix Cork Wedge',es:'Cuña de corcho Woven Onix'},es:'Woven (Tonda) Onix · Metalgrain Onix',d:{ko:'손으로 엮은 그레이·토프 메탈 우븐 가죽, 낮은 코르크 굽. 블랙이 아닌 은은한 메탈 톤입니다.',en:'Hand-woven grey-taupe metallic leather on a low cork wedge — a soft metallic tone, not black.',es:'Piel trenzada metalizada gris topo sobre cuña baja de corcho — tono metálico suave, no negro.'}},
+ {id:'p05',ref:'33200-27803',sole:'cork',price:189000,imgs:['st/p05-2','st/p05-1','st/p05-3'],n:{ko:'우븐 카라라 코르크 웨지',en:'Woven Carrara Cork Wedge',es:'Cuña de corcho Woven Carrara'},es:'Woven (Tonda) Carrara · Metalgrain Carrara Champany',d:{ko:'연한 골드빛 카라라 우븐 가죽과 샴페인 스트랩, 낮은 코르크 굽.',en:'Light-gold Carrara woven leather with a champagne strap on a low cork wedge.',es:'Piel trenzada Carrara oro claro con tira champán sobre cuña baja de corcho.'}},
+ {id:'p06',ref:'33200-27062',sole:'cork',price:169000,imgs:['st/p06-2','st/p06-1','st/p06-3'],n:{ko:'리도 로사 코르크 웨지',en:'Lido Rosa Cork Wedge',es:'Cuña de corcho Lido Rosa'},es:'Classic Wedge · Lido Rosa · Metalgrain Pearl',d:{ko:'로즈 핑크 스팽글 앞코와 펄 메탈그레인 스트랩, 낮은 코르크 굽.',en:'Rose-pink sequin toe with a pearl metalgrain strap on a low cork wedge.',es:'Pala de lentejuelas rosa con tira metalgrain perla sobre cuña baja de corcho.'}},
  {id:'p07',ref:'34051-N',sole:'high',price:189000,imgs:['s07','s07b'],pend:true,n:{ko:'호라이즌 플래시 스팽글 하이 웨지',en:'Horizon Flash Sequin High Wedge',es:'Cuña alta lentejuelas Horizon Flash'},es:'Altiva 34051-N · Horizon Flash · Nappa Negro',d:{ko:'빛에 따라 은빛으로 반짝이는 큰 스팽글(호라이즌 플래시) 앞코에 블랙 나파 뒤끈, 블랙 주트 하이 웨지.',en:'Large Horizon Flash sequins that flash silver in the light, with a black nappa back strap on a black jute high wedge.',es:'Grandes lentejuelas Horizon Flash que brillan en plata, con tira trasera de napa negra y cuña alta de yute negro.'},note:{ko:'실물 사진 준비 중 — 첫 사진은 같은 34051-N 하이 웨지(현재 사진은 블랙 글리터)와 앞코에 들어갈 호라이즌 플래시 스팽글 샘플, 두 번째 사진은 같은 스팽글의 RIA 플랫 제품입니다. 뒤끈 블랙 나파, 굽 블랙 주트.',en:'Product photo coming soon — the first image shows the same 34051-N high wedge (pictured in black glitter) with the Horizon Flash sequin swatch for the upper; the second shows a RIA flat in the same sequins. Black nappa back strap, black jute wedge.',es:'Foto del producto próximamente: la primera imagen muestra la misma cuña alta 34051-N (en la foto, glitter negro) con la muestra de lentejuelas Horizon Flash de la pala; la segunda, una avarca plana RIA con las mismas lentejuelas. Tira trasera de napa negra y cuña de yute negro.'}},
  {id:'p08',ref:'34051',sole:'high',price:189000,imgs:['s08'],pend:true,n:{ko:'샴페인 글리터 하이 웨지',en:'Champagne Glitter High Wedge',es:'Cuña alta Glitter Champagne'},es:'Altiva 34051 · Glitter SL15 C/6 Champagne · Metalgrain Carrara',d:{ko:'샴페인 글리터 앞코와 메탈그레인 카라라 뒤끈, 천연 주트를 감싼 하이 웨지(알티바).',en:'Champagne glitter toe and a Metalgrain Carrara back strap on a natural jute high wedge (Altiva).',es:'Pala de glitter champán y tira trasera Metalgrain Carrara sobre cuña alta de yute natural (Altiva).'},note:{ko:'실물 사진 준비 중 — 사진은 같은 34051 하이 웨지(뒤끈 색이 다른 이전 버전)와 소재 샘플입니다. 위 원: 앞코 샴페인 글리터, 아래 원: 뒤끈 메탈그레인 카라라.',en:'Product photo coming soon — the image shows the same 34051 high wedge (an earlier version with a different back strap) and material swatches: top, champagne glitter upper; bottom, Metalgrain Carrara back strap.',es:'Foto del producto próximamente: la imagen muestra la misma cuña alta 34051 (versión anterior con otra tira trasera) y muestras de material: arriba, glitter champán de la pala; abajo, tira trasera Metalgrain Carrara.'}},
- {id:'p09',ref:'37500',sole:'high',price:169000,imgs:['r09','p10n'],n:{ko:'브론즈 오닉스 하이 웨지',en:'Bronze Onix High Wedge',es:'Cuña alta Bronce Onix'},es:'Sili 37500 · Metalgrain Onix',d:{ko:'브론즈·샴페인 톤의 메탈그레인 오닉스 가죽, 천연 주트 하이 웨지(실리).',en:'Bronze-champagne Metalgrain Onix leather on a natural jute high wedge (Sili).',es:'Piel Metalgrain Onix en tono bronce champán sobre cuña alta de yute natural (Sili).'}}
+ {id:'p09',ref:'37500',sole:'high',price:169000,imgs:['st/p09-2','st/p09-1','st/p09-3'],n:{ko:'브론즈 오닉스 하이 웨지',en:'Bronze Onix High Wedge',es:'Cuña alta Bronce Onix'},es:'Sili 37500 · Metalgrain Onix',d:{ko:'브론즈·샴페인 톤의 메탈그레인 오닉스 가죽, 천연 주트 하이 웨지(실리).',en:'Bronze-champagne Metalgrain Onix leather on a natural jute high wedge (Sili).',es:'Piel Metalgrain Onix en tono bronce champán sobre cuña alta de yute natural (Sili).'}}
 ];
 const SOLE={flat:{k:'fFlat',c:'S2'},cork:{k:'fCork',c:'33200'},high:{k:'fHigh',c:'34051·37500'}};
 const soleName=k=>t(SOLE[k].k),soleFull=k=>`${t(SOLE[k].k)} (${SOLE[k].c})`;
@@ -585,6 +585,7 @@ const SIZES=[{eu:36,mm:'225'},{eu:37,mm:'230'},{eu:38,mm:'235~240'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const src=k=>`img/${k}.webp?v=3`;
+const srcM=k=>k.startsWith('st/')?`img/${k}m.webp?v=4`:src(k); // 800px card/thumb size; full 1600px for quick view
 let lang='ko',sole='all',cur=null,size=null;
 const t=k=>(T[lang]&&T[lang][k])??T.ko[k]??'';
 const REVIEW=/github\.io$/.test(location.hostname)||new URLSearchParams(location.search).has('review');
@@ -593,7 +594,7 @@ const won0=v=>Array.isArray(v)?(lang==='ko'?`${v[0].toLocaleString('ko-KR')}~${v
 const won=v=>REVIEW?won0(v):t('prTBA');
 const preOf=p=>REVIEW?t('pre'):'';
 const alt2=p=>p.imgs[1]||null;
-const visual=p=>`<img class="a" src="${src(p.imgs[0])}" alt="${esc(p.n[lang])}" loading="lazy">${alt2(p)?`<img class="b" src="${src(alt2(p))}" alt="" loading="lazy">`:''}`;
+const visual=p=>`<img class="a" src="${srcM(p.imgs[0])}" alt="${esc(p.n[lang])}" loading="lazy">${alt2(p)?`<img class="b" src="${srcM(alt2(p))}" alt="" loading="lazy">`:''}`;
 
 function applyText(){
   document.documentElement.lang=lang;
@@ -653,7 +654,7 @@ function pic(k){$('qv-ph').innerHTML=`<img src="${src(k)}" alt="${esc(cur.n[lang
 function open(id){
   const keep=cur&&cur.id===id?size:null;
   cur=P.find(p=>p.id===id);if(!cur)return;size=keep;
-  $('qv-th').innerHTML=cur.imgs.length>1?cur.imgs.map(k=>`<button type="button" data-k="${k}" aria-label="photo"><img src="${src(k)}" alt=""></button>`).join(''):'';
+  $('qv-th').innerHTML=cur.imgs.length>1?cur.imgs.map(k=>`<button type="button" data-k="${k}" aria-label="photo"><img src="${srcM(k)}" alt=""></button>`).join(''):'';
   $('qv-th').style.display=cur.imgs.length>1?'flex':'none';
   pic(cur.imgs[0]);
   $('qv-name').textContent=`${P.indexOf(cur)+1}. ${cur.n[lang]}`;$('qv-es').textContent=cur.es;
