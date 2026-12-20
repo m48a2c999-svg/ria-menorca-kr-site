@@ -109,6 +109,9 @@ nav a{text-decoration:none;padding:10px 0;color:#4a423c}nav a:hover{color:var(--
 .tag{position:absolute;left:12px;top:12px;font-size:11.5px;background:#fff;padding:3px 9px;z-index:1;color:#5d544d}
 .tag.r{left:auto;right:12px;background:var(--terra);color:#fff}
 .tag.pend{top:auto;bottom:12px;background:rgba(42,37,34,.78);color:#fff}
+.tag.so{top:auto;bottom:12px;left:auto;right:12px;background:#2a2522;color:#fff;letter-spacing:.06em}
+.card2 .left{font-size:12px;color:var(--mute);margin-top:4px}.card2 .left.out{color:#a3271b}
+.sizes button small.st{display:block;font-size:10.5px;color:var(--mute)}.sizes button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
 .card2 h3{font-size:16px;margin-top:16px}
 .card2 .es{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--mute);font-size:16px;line-height:1.3}
 .card2 .price{margin-top:8px;font:500 15px "Montserrat",sans-serif;white-space:nowrap}
@@ -608,14 +611,26 @@ function applyText(){
   if(dlg.open&&cur)open(cur.id);
 }
 const grid=$('grid'),chips=$('chips');
+/* 남은 수량 — 봄바타 코리아와 같은 재고표(bombata.kr 관리자 페이지에서 관리). 1차 입고: 사이즈별 3켤레.
+   bombata.kr/stock-bridge.html 이 재고를 읽어 이 페이지로 넘겨 줍니다(다른 도메인이라 직접 호출 불가). 못 받으면 입고 수량(3)으로 표시. */
+const PER_SIZE=3;let RSTOCK=null;
+const ST_TXT={ko:{left:'{n}켤레 남음',so:'품절'},en:{left:'{n} left',so:'Sold out'},es:{left:'quedan {n}',so:'Agotado'}};
+function stT(k,n){const d=ST_TXT[lang]||ST_TXT.ko;return d[k].replace('{n}',n)}
+function sLeft(id,eu){const v=RSTOCK&&RSTOCK['ria-'+id]?RSTOCK['ria-'+id][String(eu)]:undefined;return Math.max(0,Math.min(PER_SIZE,typeof v==='number'?v:PER_SIZE))}
+function pLeft(id){return SIZES.reduce((a,s)=>a+sLeft(id,s.eu),0)}
+window.addEventListener('message',e=>{
+  if(e.origin!=='https://www.bombata.kr'||!e.data||e.data.type!=='elmo-stock'||typeof e.data.stock!=='object')return;
+  RSTOCK=e.data.stock;render();if(cur&&dlg.open)open(cur.id);
+});
+(function(){const f=document.createElement('iframe');f.src='https://www.bombata.kr/stock-bridge.html';f.title='stock';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(f)})();
 function render(){
   chips.innerHTML=[['all',t('fAll')],...Object.keys(SOLE).map(k=>[k,soleFull(k)])].map(([k,l])=>`<button type="button" data-sole="${k}" aria-pressed="${k===sole}">${esc(l)}</button>`).join('');
   $('count').textContent=t('count');
   const L=P.filter(p=>sole==='all'||p.sole===sole);
   grid.innerHTML=L.map(p=>`<button type="button" class="card2" data-id="${p.id}">
-    <div class="ph${alt2(p)?' two':''}">${visual(p)}<span class="tag">${esc(soleName(p.sole))}</span><span class="tag r">${P.indexOf(p)+1}</span>${p.pend?`<span class="tag pend">${esc(t('pendTag'))}</span>`:''}</div>
+    <div class="ph${alt2(p)?' two':''}">${visual(p)}<span class="tag">${esc(soleName(p.sole))}</span><span class="tag r">${P.indexOf(p)+1}</span>${p.pend?`<span class="tag pend">${esc(t('pendTag'))}</span>`:''}${pLeft(p.id)===0?`<span class="tag so">${esc(stT('so'))}</span>`:''}</div>
     <h3>${esc(p.n[lang])}</h3><span class="es">${esc(p.es)}</span>
-    <div class="price">${won(p.price)}<small>${esc(preOf(p))}</small></div></button>`).join('');
+    <div class="price">${won(p.price)}<small>${esc(preOf(p))}</small></div><div class="left${pLeft(p.id)===0?' out':''}">${esc(pLeft(p.id)===0?stT('so'):stT('left',pLeft(p.id)))}</div></button>`).join('');
   const v=$('nf-item').value;
   $('nf-item').innerHTML=`<option value="">${esc(t('ntSel'))}</option>`+P.map(p=>`<option value="${p.id}">${P.indexOf(p)+1}. ${esc(p.n[lang])}</option>`).join('');
   $('nf-item').value=v;
@@ -664,7 +679,8 @@ function open(id){
   const col=cur.es.split('·').slice(1).join('·').trim()||cur.es;
   $('qv-gosi').innerHTML=[[t('gMat'),t('gMatV').replace('{sole}',soleFull(cur.sole))],[t('gColor'),col],[t('gSize'),t('gSizeV')],[t('gMaker'),t('gMakerV')],[t('gCountry'),t('gCountryV')],[t('gCare'),t('gCareV')],[t('gQA'),t('gQAV')],[t('gAS'),t('gASV')]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   $('qv-flag').innerHTML=cur.note?`<p class="flag">${esc(cur.note[lang])}</p>`:'';
-  $('qv-sizes').innerHTML=SIZES.map(s=>`<button type="button" data-eu="${s.eu}" aria-pressed="${String(s.eu)===size}">${s.eu}<small>${s.mm}mm</small></button>`).join('');
+  if(size&&sLeft(cur.id,size)===0)size=null;
+  $('qv-sizes').innerHTML=SIZES.map(s=>{const n=sLeft(cur.id,s.eu);return `<button type="button" data-eu="${s.eu}" aria-pressed="${String(s.eu)===size}"${n===0?' disabled':''}>${s.eu}<small>${s.mm}mm</small><small class="st">${esc(n===0?stT('so'):stT('left',n))}</small></button>`}).join('');
   $('qv-msg').textContent='';
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   if(!dlg.open)dlg.showModal();
